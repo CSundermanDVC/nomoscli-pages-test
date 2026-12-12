@@ -49,7 +49,7 @@
 <https://example.org/buurtenergie/id/relatiesoort/LeidtTotBetaling> a mim:Relatiesoort ;
     mim:naam "leidt tot betaling"@nl ;
     mim:kardinaliteit "0..1" ;
-    mim:bron <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    mim:bron <https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> ;
     mim:doel <https://example.org/buurtenergie/id/objecttype/Uitbetaling> .
 
 <https://example.org/buurtenergie/id/relatiesoort/Omvat> a mim:Relatiesoort ;

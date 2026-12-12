@@ -17,6 +17,20 @@
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
     skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
     dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid10> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel3> ;
+    adms:status <http://purl.org/adms/status/Deprecated> ;
+    dcterms:date "2028-01-01" ;
+    dcterms:isReplacedBy <https://example.org/buurtenergie/maatregel/id/concept/Schilisolatiemaatregel> .
+
+<https://example.org/buurtenergie/maatregel/id/concept/Schilisolatiemaatregel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Schilisolatiemaatregel"@nl ;
+    skos:altLabel "Isolatiemaatregel"@nl ;
+    skos:definition "Verduurzamingsmaatregel die de warmteoverdracht door de woningschil vermindert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid10> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel3> ;
     iso-thes:broaderGeneric <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
@@ -37,7 +51,7 @@
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
     skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
     dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid9> ;
-    iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Isolatiemaatregel> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Schilisolatiemaatregel> ;
     iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Ventilatiemaatregel> ;
     iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Warmtepompmaatregel> ;
     adms:status <http://purl.org/adms/status/Completed> ;
