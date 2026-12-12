@@ -1,0 +1,65 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/id/attribuutsoort/Dossiernummer> a mim:Attribuutsoort ;
+    mim:naam "dossiernummer"@nl ;
+    mim:begrip <https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer> ;
+    mim:kardinaliteit "1..1" ;
+    mim:type <https://example.org/buurtenergie/id/datatype/Characterstring> .
+
+<https://example.org/buurtenergie/id/datatype/Characterstring> a mim:PrimitiefDatatype ;
+    mim:naam "CharacterString"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> a mim:Objecttype ;
+    mim:naam "Aanvraagdossier"@nl ;
+    mim:begrip <https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> ;
+    mim:attribuut <https://example.org/buurtenergie/id/attribuutsoort/Dossiernummer> .
+
+<https://example.org/buurtenergie/id/objecttype/Beschikking> a mim:Objecttype ;
+    mim:naam "Beschikking"@nl ;
+    mim:begrip <https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking> .
+
+<https://example.org/buurtenergie/id/objecttype/Maatregel> a mim:Objecttype ;
+    mim:naam "Maatregel"@nl ;
+    mim:begrip <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> .
+
+<https://example.org/buurtenergie/id/objecttype/Projectgebied> a mim:Objecttype ;
+    mim:naam "Projectgebied"@nl ;
+    mim:begrip <https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied> .
+
+<https://example.org/buurtenergie/id/objecttype/Uitbetaling> a mim:Objecttype ;
+    mim:naam "Uitbetaling"@nl ;
+    mim:begrip <https://example.org/buurtenergie/besluit/id/concept/Uitbetaling> .
+
+<https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> a mim:Objecttype ;
+    mim:naam "Uitbetalingsverzoek"@nl ;
+    mim:begrip <https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek> .
+
+<https://example.org/buurtenergie/id/relatiesoort/GrondslagVoor> a mim:Relatiesoort ;
+    mim:naam "grondslag voor"@nl ;
+    mim:kardinaliteit "0..1" ;
+    mim:bron <https://example.org/buurtenergie/id/objecttype/Beschikking> ;
+    mim:doel <https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> .
+
+<https://example.org/buurtenergie/id/relatiesoort/LeidtTotBetaling> a mim:Relatiesoort ;
+    mim:naam "leidt tot betaling"@nl ;
+    mim:kardinaliteit "0..1" ;
+    mim:bron <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    mim:doel <https://example.org/buurtenergie/id/objecttype/Uitbetaling> .
+
+<https://example.org/buurtenergie/id/relatiesoort/Omvat> a mim:Relatiesoort ;
+    mim:naam "omvat"@nl ;
+    mim:kardinaliteit "0..1" ;
+    mim:bron <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    mim:doel <https://example.org/buurtenergie/id/objecttype/Projectgebied> .
+
+<https://example.org/buurtenergie/id/relatiesoort/ResulteertIn> a mim:Relatiesoort ;
+    mim:naam "resulteert in"@nl ;
+    mim:kardinaliteit "0..1" ;
+    mim:bron <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    mim:doel <https://example.org/buurtenergie/id/objecttype/Beschikking> .

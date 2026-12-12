@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Buurtenergie · Begrippenregister 1.0.0</title>
+  <style>
+:root {
+  color-scheme:light;
+  --ink:#192733; --muted:#526272; --paper:#fff; --back:#edf1f3; --rail:#263440;
+  --border:#d2dae0; --edge:#9cabb7; --link:#1c537c; --pale:#e2edf4;
+  --focus:#1767bd; --good:#335d43; --danger:#9c281e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --max:1490px; --pad:clamp(1rem,3.8vw,4rem);
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;color:var(--ink);background:var(--back);font:1rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input,textarea {font:inherit;color:inherit}
+input,textarea,select {background:#fff;border:1px solid var(--edge);border-radius:3px;padding:.56rem .72rem;max-width:100%;min-width:0}
+select,button,summary {cursor:pointer}
+select {padding-right:1rem}
+textarea {resize:vertical;display:block;width:100%}
+button {border:1px solid var(--edge);background:white;padding:.54rem .9rem;border-radius:3px;font-weight:600;line-height:1.45}
+button:hover {background:#f1f5f8}
+button.primary {background:var(--link);color:white;border-color:var(--link)}
+button.primary:hover {background:#103955}
+button:disabled {opacity:.55;cursor:default}
+a {color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+:focus:not(:focus-visible) {outline:none}
+.skip {position:absolute;z-index:10;left:1rem;top:-9rem;background:white;padding:.7rem 1rem}
+.skip:focus {top:1rem}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3,p,dl,ul,ol {margin:0}
+p,li,a,h1,h2,h3,dd,dt,code,summary,strong,span {overflow-wrap:anywhere}
+h1,h2,h3 {font-weight:680;line-height:1.2;letter-spacing:-.022em}
+h1 {font-size:clamp(1.65rem,2.4vw,2.25rem)}
+h2 {font-size:1.22rem}
+h3 {font-size:1.03rem}
+p+p {margin-top:.7rem}
+small,.small {font-size:.875rem}
+code,.mono {font: .84em/1.55 var(--mono)}
+.muted {color:var(--muted)}
+.icon {width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+.action {display:inline-flex;gap:.45rem;align-items:center;justify-content:center;text-decoration:none;font-size:.925rem;font-weight:590}
+.link {color:var(--link);background:none;border:none;padding:.25rem 0;text-align:left}
+.link:hover {text-decoration:underline;text-underline-offset:3px;background:none}
+.masthead {background:var(--rail);color:#fff}
+.bar,.wrap {width:100%;margin-inline:auto;max-width:var(--max);padding-inline:var(--pad)}
+.bar {display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);min-height:4.7rem}
+.bar a {color:inherit;text-decoration:none}
+.bar a:focus-visible {outline-color:#fff}
+.brand {display:inline-flex;align-items:center;gap:.8rem;font-size:1.26rem;font-weight:700;letter-spacing:-.032em;line-height:1.1}
+.brand svg {color:#b3d3e6;flex:none}
+.bar nav {display:flex;align-self:stretch;gap:clamp(1.25rem,2vw,2.25rem);font-size:.955rem}
+.bar nav a {display:flex;align-items:center;gap:.46rem;color:#d4dfe8;border-block:3px solid transparent;white-space:nowrap;font-weight:530}
+.bar nav a:hover,.bar nav a[aria-current] {color:white;border-bottom-color:#b3d3e6}
+.bar nav small {color:#c4d2de;font-size:.83rem;font-variant-numeric:tabular-nums}
+.end {margin-left:auto;display:flex;align-items:center;gap:1.1rem;font-size:.91rem;white-space:nowrap}
+.end a:hover {text-decoration:underline}
+.search {display:flex;align-items:center;position:relative;color:var(--muted)}
+.search .icon {position:absolute;left:.85rem;pointer-events:none}
+.search input {width:100%;padding:.68rem .7rem .68rem 2.45rem;color:var(--ink);font-size:1rem}
+.search input::-webkit-search-cancel-button {cursor:pointer}
+.panel {background:var(--paper);border:1px solid var(--border);min-width:0}
+.split {display:grid;grid-template-columns:clamp(295px,28vw,390px) minmax(0,1fr);align-items:start;gap:1.25rem;padding-bottom:2.4rem}
+.rail {position:sticky;top:.85rem;display:flex;flex-direction:column;max-height:calc(100dvh - 2rem)}
+.controls {padding:1rem;border-bottom:1px solid var(--border);display:grid;gap:.75rem}
+.count {color:var(--muted);font-size:.875rem;display:flex;align-items:center;justify-content:space-between;margin-top:.14rem}
+.rows {overflow:auto;scrollbar-width:thin;scrollbar-color:#9babb7 transparent;list-style:none;padding:0;min-height:5rem;scroll-padding:.4rem}
+.rows a {display:flex;align-items:center;justify-content:space-between;gap:.7rem;text-decoration:none;color:var(--ink);padding:.84rem 1rem;border-bottom:1px solid #e1e6e9}
+.rows a:hover {background:#eef4f7}
+.rows a[aria-current] {background:var(--pale);color:#143d60}
+.rows a:focus-visible {outline-offset:-3px}
+.rows .label {font-weight:620;line-height:1.28;display:block}
+.rows .descriptor {color:var(--muted);font-size:.84rem;line-height:1.45;display:block;margin-top:.23rem}
+.rows .icon {color:var(--muted)}
+.rows [aria-current] .icon {color:var(--link)}
+.detail {padding:clamp(1.25rem,2.7vw,2.7rem);min-width:0;scroll-margin-top:1rem}
+.section {margin-top:1.6rem;border-top:1px solid var(--border);padding-top:1.4rem}
+.section>h2,.section>h3 {margin-bottom:.8rem}
+.empty {padding:1.5rem;color:var(--muted)}
+.empty p {margin-bottom:.6rem}
+.inline {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.65rem 1.25rem}
+.block {padding-block:clamp(1.2rem,2vw,1.9rem)}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pair>* {min-width:0}
+.card-table {border-collapse:collapse;width:100%;text-align:left}
+.card-table td,.card-table th {vertical-align:top;padding:.74rem 1rem .74rem 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.card-table tr:last-child>* {border-bottom:none}
+.card-table th {font-size:.93rem;font-weight:620}
+.card-table td:last-child,.card-table th:last-child {padding-right:0}
+.notice {font-size:.91rem;color:var(--muted)}
+#message:not(:empty) {position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--rail);color:white;padding:.8rem 1.4rem;z-index:10;width:max-content;max-width:92vw}
+.back {display:none}
+@media (min-width:901px) { .split .rail {max-height:calc(100dvh - 11.6rem);min-height:min(65dvh,28rem)} }
+@media (max-width:1000px) { :root{--pad:1.4rem} .bar{gap:1.25rem}.bar nav{gap:1rem} }
+@media (max-width:900px) {
+  .bar{flex-wrap:wrap;gap:.3rem 1.2rem;padding-top:1rem}
+  .bar nav {order:4;flex:0 0 100%;min-height:3.25rem;overflow:auto;gap:1.5rem}
+  .brand {font-size:1.16rem}
+  .brand svg {width:27px;height:27px}
+  .split {grid-template-columns:255px minmax(0,1fr);gap:.9rem}
+  .detail {padding:1.25rem}
+  .end {font-size:.86rem}
+}
+@media (max-width:700px) {
+  :root {--pad:.9rem}
+  .bar nav {font-size:.9rem;gap:1.15rem}
+  .bar nav small {display:none}
+  .split {display:block}
+  .rail {position:static;max-height:none}
+  .rows {overflow:visible}
+  .detail {padding:1.12rem}
+  .split.has-selection .rail,.split:not(.has-selection) .detail {display:none}
+  .back {display:inline-flex;margin-bottom:1rem}
+  .block{padding-block:1.12rem}
+  .pair {grid-template-columns:1fr}
+  .card-table {table-layout:fixed}
+  input,select,textarea {font-size:1rem}
+}
+@media print {
+ .masthead,button,.rail,.controls,.skip,.actions,.back,#message {display:none!important}
+ .split,.wrap,.split .detail {display:block!important;max-width:none;padding:0}
+ .detail,.panel,body {border:0;background:#fff}
+ a {color:inherit}
+}:root {--rail:#17384b;--link:#115878;--pale:#dff0f4;--back:#eff3f5;--ink:#152f40;--muted:#506472}
+.heading {align-items:center}
+.heading h1 {font-size:clamp(1.45rem,2.4vw,2rem)}
+.heading p {max-width:65ch}
+.scope {display:flex;align-items:center;gap:1rem}
+.scope select {flex:1}
+.scope .link {white-space:nowrap;font-size:.86rem}
+.scope .link:disabled {opacity:.85;color:var(--muted)}
+#matches a {padding-block:.73rem}
+#more {padding:.6rem 1rem}
+#record {min-height:min(65vh,36rem);border-top:4px solid #34778b}
+#record h2 {font-size:clamp(1.65rem,2.95vw,2.55rem);max-width:100%;letter-spacing:-.036em}
+#record h3 {font-size:1.13rem}
+#properties {display:flex;gap:.45rem 0;align-items:center;flex-wrap:wrap;margin-top:.62rem;color:var(--muted);font-size:.92rem;font-weight:550}
+#properties span+span {margin-left:.8rem;border-left:1px solid var(--edge);padding-left:.8rem}
+#properties .retired {color:var(--danger)}
+#description {font-size:clamp(1.13rem,1.52vw,1.35rem);letter-spacing:-.012em;max-width:58ch;line-height:1.48;margin-top:1.15rem}
+#explanation {max-width:62ch}
+#extra {display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem}
+#extra:not(:empty) {margin-top:1rem}
+#extra dt {color:var(--muted)}
+#extra dd {margin:0;font-weight:550}
+#map {margin:1rem 0 .4rem;display:flex;align-items:center}
+.node {padding:.58rem 1rem;max-width:37%;background:var(--pale);color:#14455b;border:1px solid #89b6c4;border-radius:3px;position:relative;text-align:center;line-height:1.36}
+#map ul {list-style:none;padding:0;flex:1;position:relative;min-width:0;margin-left:1.25rem}
+#map li {display:flex;align-items:baseline;gap:.15rem .72rem;flex-wrap:wrap;position:relative;padding:.58rem 0 .58rem 1.8rem;line-height:1.35}
+#map li::before,#map li::after,.node::after {content:"";position:absolute;left:0;width:1.3rem;top:50%;border-top:1px solid #80a1b3}
+.node::after {left:100%}
+#map li::after {width:0;top:0;bottom:0;border-left:1px solid #80a1b3;border-top:0}
+#map li:first-child::after {top:50%}
+#map li:last-child::after {bottom:50%}
+#map .predicate {color:var(--muted);font-size:.9rem}
+#map a,#steps a {font-weight:600}
+#route {background:var(--back);padding:1rem;margin:1rem 0;border-radius:3px}
+#route label {font-size:.925rem;font-weight:600;display:block;margin-bottom:.5rem}
+#route select {width:100%}
+#steps:not(:empty){margin-top:.85rem}
+#steps ol {padding:0 0 0 1.3rem;margin-top:.7rem}
+#steps li {padding:.35rem 0}
+#steps li span {color:var(--muted);padding:0 .65rem;font-size:.915rem}
+#steps li .verb {margin:0 .65rem;font-weight:500;color:var(--ink);text-decoration-style:dotted}
+#steps li {display:list-item;line-height:1.75}
+#citations {list-style:none;padding:0}
+#citations li {display:flex;gap:.65rem;align-items:baseline;margin-top:.48rem}
+#citations .icon {align-self:flex-start;margin-top:.18rem;color:var(--muted)}
+#uri {display:block;margin-top:.5rem;color:var(--muted)}
+.downloads {max-width:58rem;margin-bottom:2rem}
+.downloads p {margin-top:.7rem;max-width:62ch}
+.downloads a {display:flex;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;padding:.8rem 0;text-decoration:none}
+.downloads a:hover {text-decoration:underline}
+.downloads a .icon {margin-right:.5rem}
+.downloads code {color:var(--muted)}
+.history {margin:1.25rem 0 1.5rem;padding:1.1rem;background:var(--back)}
+.history h3 {margin-bottom:.75rem}
+.history summary {font-weight:600;color:var(--link);padding:.5rem 0}
+.history a {border-top:1px solid var(--border);padding:.56rem 0}
+.history span {color:var(--muted);font-size:.92rem}
+@media(max-width:1030px) {
+  #map {align-items:flex-start;flex-direction:column}
+  #map ul {width:calc(100% - 1.25rem)}
+  #map li:first-child::after {top:0}
+  .node {max-width:100%;text-align:left}
+  .node::after {display:none}
+}
+@media(max-width:700px) {
+  .register .bar nav {gap:1.25rem;font-size:.88rem}
+  .register .bar nav a {letter-spacing:-.01em}
+  .register .bar nav {max-width:calc(100vw - 1.8rem)}
+  .register .end {gap:.6rem}
+  .heading {gap:.35rem}
+  #related .inline {gap:.35rem 1rem}
+  #record h2 {font-size:1.7rem}
+  #record>.inline {gap:.2rem}
+  #record .section {margin-top:1.2rem;padding-top:1.1rem}
+  .downloads {display:block}
+}  </style>
+</head>
+<body class="register">
+<a href="#content" class="skip">Ga naar de inhoud</a>
+<header class="masthead">
+  <div class="bar">
+    <a class="brand" href="#home">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M7 8v14m0-6h15q7 0 7 7v3M7 6h22M18 16v10"/>
+        <g fill="currentColor" stroke="none"><path d="M3 2h8v8H3zm22 0h8v8h-8zM3 22h8v8H3zm11 2h8v8h-8zm11 0h8v8h-8z"/></g>
+      </svg>
+      <span>Buurtenergie</span>
+    </a>
+<nav aria-label="Register">
+  <a id="concept-tab" href="#concept">Begrippen <small>27</small></a>
+  <a id="model-tab" href="#model">Informatiemodel <small>12</small></a>
+  <a id="files-tab" href="#files">Bestanden</a>
+</nav>
+<div class="end">
+  <a href="#files">Versie 1.0.0 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg></a>
+</div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  <noscript><p class="block"><a href="site/nl/index.html">Open het volledige register zonder JavaScript</a></p></noscript>
+  <div class="inline block heading">
+    <h1 id="heading">Begrippenregister</h1>
+<p class="notice">Fictieve subsidieregeling voor de praktijktest van NomosCLI.</p>  </div>
+  <div id="library" class="split">
+    <aside class="panel rail">
+      <div class="controls">
+        <label class="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.25" cy="10.25" r="6.8"/><path d="m15.5 15.5 5 5"/>
+</svg>
+          <span class="sr">Zoek op naam of definitie</span>
+          <input type="search" id="query" autocomplete="off" placeholder="Zoek op naam of definitie">
+        </label>
+        <div class="scope">
+          <select id="group" aria-label="Domein of soort"></select>
+          <button class="link action" id="clear">Wis filters</button>
+        </div>
+        <div class="count"><output id="result-count" aria-live="polite"></output><span>A–Z</span></div>
+      </div>
+      <ul class="rows" id="matches"></ul>
+      <p class="empty" id="empty" hidden>Geen resultaten. Probeer een andere zoekterm of wis de filters.</p>
+    </aside>
+    <article class="panel detail" id="record" tabindex="-1">
+      <a class="action back" href="#concept" id="return"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4m7-7-7 7 7 7"/>
+</svg> Terug naar de lijst</a>
+      <div class="inline">
+        <h2 id="name"></h2>
+        <button id="copy" class="action link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0m0 4-2 2a4.25 4.25 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/>
+</svg> Deel link</button>
+      </div>
+      <div id="properties"></div>
+      <p id="description"></p>
+      <p id="explanation"></p>
+      <dl id="extra"></dl>
+      <section id="related" class="section">
+        <div class="inline">
+          <h3>Verbanden</h3>
+          <button class="action link" id="trace" aria-expanded="false" aria-controls="route"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h8a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h8"/>
+</svg> Verbinding zoeken</button>
+        </div>
+        <div id="route" hidden>
+          <label for="destination">Toon het kortste pad naar</label>
+          <select id="destination"></select>
+          <div id="steps" aria-live="polite"></div>
+        </div>
+        <div id="map"></div>
+      </section>
+      <section class="section" id="reference">
+        <h3>Bronnen</h3>
+        <ul id="citations"></ul>
+      </section>
+      <footer class="section">
+        <div class="inline"><h3>Identificatie</h3>
+          <a id="permanent" class="action" href="site/nl/index.html">Eigen pagina <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 4h7v7m0-7L10 14M10 5H5v14h14v-5"/>
+</svg></a>
+        </div>
+        <code id="uri"></code>
+      </footer>
+    </article>
+    <div id="no-selection" class="panel empty" hidden>Selecteer een resultaat om de details te lezen.</div>
+  </div>
+  <article class="panel detail downloads" id="files" hidden>
+    <h2>Buurtenergie · 1.0.0</h2>
+    <p>Deze bestanden horen bij dezelfde uitgave. Controleer de SHA-256 van een bestand met het publicatiemanifest.</p>
+    <div class="section">
+    <h3>Gegevens en schema’s</h3>
+      <a href="data/merged.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Taxonomie (SKOS)</span><code>merged.ttl</code></a>
+      <a href="data/model.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Informatiemodel (MIM)</span><code>model.ttl</code></a>
+      <a href="data/ontology.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Ontologie (OWL)</span><code>ontology.ttl</code></a>
+      <a href="data/schema/model.schema.json" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> JSON Schema</span><code>schema/model.schema.json</code></a>
+      <a href="data/schema/model.xsd" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> XML Schema</span><code>schema/model.xsd</code></a>
+    </div>
+    <div class="section">
+    <h3>Per domein</h3>
+<a href="data/domains/aanvraag.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Aanvraag en intake</span><code>aanvraag.ttl</code></a><a href="data/domains/actor.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Rollen en verantwoordelijkheden</span><code>actor.ttl</code></a><a href="data/domains/besluit.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Beschikking, betaling en bezwaar</span><code>besluit.ttl</code></a><a href="data/domains/bewijs.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Bewijs en toestemming</span><code>bewijs.ttl</code></a><a href="data/domains/maatregel.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Verduurzamingsmaatregelen</span><code>maatregel.ttl</code></a><a href="data/domains/monitoring.ttl" download><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+</svg> Monitoring en publicatie</span><code>monitoring.ttl</code></a>    </div>
+    <div class="section">
+      <h3>Controlebestanden</h3>
+      <a href="publication.json" download>Publicatiemanifest <code>publication.json</code></a>
+      <a href="data/manifest.json" download>Bestanden en aantallen <code>manifest.json</code></a>
+    </div>
+  </article>
+</main>
+<template id="right-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg></template>
+<template id="book-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>
+</svg></template>
+<div id="message" aria-live="polite" role="status"></div>
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const nl = true;
+  const txt = (d,e) => nl ? d : e;
+  const normalized = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  let messageTimer;
+  function notify(message) {
+    $('message').textContent = message;
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(()=> { $('message').textContent = '' }, 3400);
+  }
+  async function copyValue(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      notify(txt('Gekopieerd','Copied'));
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = value;
+      document.body.append(field);
+      field.select();
+      let done = false;
+      try { done = document.execCommand('copy'); } catch {}
+      field.remove();
+      if (done) notify(txt('Gekopieerd','Copied'));
+      else window.prompt(txt('Kopieer deze tekst','Copy this text'),value);
+    }
+  }
+  function el(tag, text, css) {
+    const item = document.createElement(tag);
+    if (text !== null && text !== undefined) item.textContent = text;
+    if (css) item.className = css;
+    return item;
+  }
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && $('query')?.offsetWidth) {
+      event.preventDefault();
+      $('query').focus();
+      $('query').select();
+    }
+  });
+const records = [{"also": [], "class": "Record", "description": "Dossier waarmee een collectief subsidie voor een projectgebied aanvraagt.", "domain": "aanvraag", "end": null, "explanation": null, "href": "concept-Aanvraag-Aanvraag.html", "kind": "concept", "links": [{"href": "concept-Aanvraag-Subsidieverzoek.html", "label": "Subsidieverzoek", "predicate": "iso-thes:narrowerPartitive"}, {"href": "model-objecttype-Aanvraagdossier.html", "label": "Aanvraagdossier", "predicate": "MIM"}], "name": "Aanvraag", "sources": [{"href": "", "label": "Regeling artikel 1 lid 1"}], "status": "completed", "uri": "https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag"}, {"also": [], "class": "Object", "description": "Reden om de subsidie te weigeren of te verlagen.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-Afwijzingsgrond.html", "kind": "concept", "links": [], "name": "Afwijzingsgrond", "sources": [{"href": "", "label": "Regeling artikel 1 lid 18"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/Afwijzingsgrond"}, {"also": [], "class": "Record", "description": "Document of dataset waarmee iemand aantoont dat aan een voorwaarde is voldaan, een maatregel is uitgevoerd, toestemming is gegeven of kosten zijn gemaakt.", "domain": "bewijs", "end": null, "explanation": null, "href": "concept-Bewijs-Bewijsstuk.html", "kind": "concept", "links": [{"href": "concept-Bewijs-DeMinimisverklaring.html", "label": "De-minimisverklaring", "predicate": "iso-thes:narrowerGeneric"}, {"href": "concept-Bewijs-Energieprestatiecertificaat.html", "label": "Energieprestatiecertificaat", "predicate": "iso-thes:narrowerGeneric"}, {"href": "concept-Bewijs-Offerte.html", "label": "Offerte", "predicate": "iso-thes:narrowerGeneric"}, {"href": "concept-Bewijs-Toestemmingsverklaring.html", "label": "Toestemmingsverklaring", "predicate": "iso-thes:narrowerGeneric"}], "name": "Bewijsstuk", "sources": [{"href": "", "label": "Regeling artikel 1 lid 14"}], "status": "completed", "uri": "https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk"}, {"also": [], "class": "Actor", "description": "Groep van ten minste vijf woningeigenaren die samen optrekken.", "domain": "actor", "end": null, "explanation": null, "href": "concept-Actor-Bewonerscollectief.html", "kind": "concept", "links": [], "name": "Bewonerscollectief", "sources": [{"href": "", "label": "Regeling artikel 1 lid 5"}], "status": "completed", "uri": "https://example.org/buurtenergie/actor/id/concept/Bewonerscollectief"}, {"also": [], "class": "Record", "description": "Formeel verzoek om de subsidiebeschikking te heroverwegen.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-Bezwaar.html", "kind": "concept", "links": [], "name": "Bezwaar", "sources": [{"href": "", "label": "Regeling artikel 1 lid 20"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/Bezwaar"}, {"also": [], "class": "Act", "description": "Inspectie door of namens de gemeente om de uitvoering te controleren.", "domain": "monitoring", "end": null, "explanation": null, "href": "concept-Monitoring-Controlebezoek.html", "kind": "concept", "links": [{"href": "concept-Actor-Gemeente.html", "label": "Gemeente", "predicate": "skoslex:actor"}, {"href": "concept-Maatregel-Verduurzamingsmaatregel.html", "label": "Verduurzamingsmaatregel", "predicate": "skoslex:object"}], "name": "Controlebezoek", "sources": [{"href": "", "label": "Regeling artikel 1 lid 21"}], "status": "completed", "uri": "https://example.org/buurtenergie/monitoring/id/concept/Controlebezoek"}, {"also": [], "class": "Record", "description": "Bewijsstuk waarin de aanvrager relevante staatssteun opgeeft.", "domain": "bewijs", "end": null, "explanation": null, "href": "concept-Bewijs-DeMinimisverklaring.html", "kind": "concept", "links": [{"href": "concept-Bewijs-Bewijsstuk.html", "label": "Bewijsstuk", "predicate": "iso-thes:broaderGeneric"}], "name": "De-minimisverklaring", "sources": [{"href": "", "label": "Regeling artikel 1 lid 24"}], "status": "completed", "uri": "https://example.org/buurtenergie/bewijs/id/concept/DeMinimisverklaring"}, {"also": [], "class": "Object", "description": "Tekstuele identificatie van een aanvraagdossier.", "domain": "aanvraag", "end": null, "explanation": null, "href": "concept-Aanvraag-Dossiernummer.html", "kind": "concept", "links": [{"href": "model-attribuutsoort-Dossiernummer.html", "label": "dossiernummer", "predicate": "MIM"}], "name": "Dossiernummer", "sources": [{"href": "", "label": "Modelschets dossiernummer"}], "status": "completed", "uri": "https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer"}, {"also": [], "class": "Actor", "description": "Onafhankelijk adviseur die het collectief v\u00f3\u00f3r de indiening ondersteunt.", "domain": "actor", "end": null, "explanation": null, "href": "concept-Actor-Energiecoach.html", "kind": "concept", "links": [], "name": "Energiecoach", "sources": [{"href": "", "label": "Regeling artikel 1 lid 6"}], "status": "completed", "uri": "https://example.org/buurtenergie/actor/id/concept/Energiecoach"}, {"also": [], "class": "Record", "description": "Bewijsstuk dat de energieprestatie v\u00f3\u00f3r of na de ingreep beschrijft.", "domain": "bewijs", "end": null, "explanation": null, "href": "concept-Bewijs-Energieprestatiecertificaat.html", "kind": "concept", "links": [{"href": "concept-Bewijs-Bewijsstuk.html", "label": "Bewijsstuk", "predicate": "iso-thes:broaderGeneric"}, {"href": "", "label": "https://example.org/ext/ep/Label", "predicate": "skos:exactMatch"}], "name": "Energieprestatiecertificaat", "sources": [{"href": "", "label": "Regeling artikel 1 lid 15"}], "status": "completed", "uri": "https://example.org/buurtenergie/bewijs/id/concept/Energieprestatiecertificaat"}, {"also": [], "class": "Actor", "description": "Overheid die de subsidieaanvraag behandelt en over de subsidie beslist.", "domain": "actor", "end": null, "explanation": null, "href": "concept-Actor-Gemeente.html", "kind": "concept", "links": [], "name": "Gemeente", "sources": [{"href": "", "label": "Regeling artikel 1 lid 7"}], "status": "completed", "uri": "https://example.org/buurtenergie/actor/id/concept/Gemeente"}, {"also": [], "class": "Object", "description": "Maatregel die de thermische isolatie van de woningschil verbetert.", "domain": "maatregel", "end": null, "explanation": null, "href": "concept-Maatregel-Isolatiemaatregel.html", "kind": "concept", "links": [{"href": "concept-Maatregel-Verduurzamingsmaatregel.html", "label": "Verduurzamingsmaatregel", "predicate": "iso-thes:broaderGeneric"}], "name": "Isolatiemaatregel", "sources": [{"href": "", "label": "Regeling artikel 1 lid 10"}], "status": "completed", "uri": "https://example.org/buurtenergie/maatregel/id/concept/Isolatiemaatregel"}, {"also": [], "class": "Record", "description": "Periodiek verslag van resultaten, uitgaven en gemeten effecten.", "domain": "monitoring", "end": null, "explanation": null, "href": "concept-Monitoring-Monitoringsrapport.html", "kind": "concept", "links": [{"href": "concept-Monitoring-Publicatieprofiel.html", "label": "Publicatieprofiel", "predicate": "iso-thes:narrowerGeneric"}], "name": "Monitoringsrapport", "sources": [{"href": "", "label": "Regeling artikel 1 lid 22"}], "status": "completed", "uri": "https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport"}, {"also": [], "class": "Record", "description": "Voorstel van een uitvoerder met een prijs voor een of meer maatregelen.", "domain": "bewijs", "end": null, "explanation": null, "href": "concept-Bewijs-Offerte.html", "kind": "concept", "links": [{"href": "concept-Bewijs-Bewijsstuk.html", "label": "Bewijsstuk", "predicate": "iso-thes:broaderGeneric"}], "name": "Offerte", "sources": [{"href": "", "label": "Regeling artikel 1 lid 13"}], "status": "completed", "uri": "https://example.org/buurtenergie/bewijs/id/concept/Offerte"}, {"also": [], "class": "Object", "description": "Geografisch afgebakende groep woningen waarvoor \u00e9\u00e9n gezamenlijk plan geldt.", "domain": "aanvraag", "end": null, "explanation": null, "href": "concept-Aanvraag-Projectgebied.html", "kind": "concept", "links": [{"href": "model-objecttype-Projectgebied.html", "label": "Projectgebied", "predicate": "MIM"}], "name": "Projectgebied", "sources": [{"href": "", "label": "Regeling artikel 1 lid 3"}], "status": "completed", "uri": "https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied"}, {"also": [], "class": "Object", "description": "Geanonimiseerde set kenmerken voor openbare rapportage.", "domain": "monitoring", "end": null, "explanation": null, "href": "concept-Monitoring-Publicatieprofiel.html", "kind": "concept", "links": [{"href": "concept-Monitoring-Monitoringsrapport.html", "label": "Monitoringsrapport", "predicate": "iso-thes:broaderGeneric"}], "name": "Publicatieprofiel", "sources": [{"href": "", "label": "Regeling artikel 1 lid 23"}], "status": "completed", "uri": "https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel"}, {"also": [], "class": "Record", "description": "Besluit waarmee de gemeente het subsidieverzoek geheel of gedeeltelijk toewijst of afwijst.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-Subsidiebeschikking.html", "kind": "concept", "links": [{"href": "model-objecttype-Beschikking.html", "label": "Beschikking", "predicate": "MIM"}], "name": "Subsidiebeschikking", "sources": [{"href": "", "label": "Regeling artikel 1 lid 17"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking"}, {"also": [], "class": "Object", "description": "Formeel verzoek om subsidie dat deel uitmaakt van de aanvraag.", "domain": "aanvraag", "end": null, "explanation": null, "href": "concept-Aanvraag-Subsidieverzoek.html", "kind": "concept", "links": [{"href": "concept-Aanvraag-Aanvraag.html", "label": "Aanvraag", "predicate": "iso-thes:broaderPartitive"}], "name": "Subsidieverzoek", "sources": [{"href": "", "label": "Regeling artikel 1 lid 2"}], "status": "completed", "uri": "https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek"}, {"also": [], "class": "Act", "description": "Handeling waarbij de gemeente het verzoek toetst aan de voorwaarden van artikel 2.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-SubsidieverzoekBeoordelen.html", "kind": "concept", "links": [{"href": "concept-Actor-Gemeente.html", "label": "Gemeente", "predicate": "skoslex:actor"}, {"href": "concept-Aanvraag-Subsidieverzoek.html", "label": "Subsidieverzoek", "predicate": "skoslex:object"}], "name": "Subsidieverzoek beoordelen", "sources": [{"href": "", "label": "Proces stap 4"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/SubsidieverzoekBeoordelen"}, {"also": [], "class": "Record", "description": "Bewijsstuk van de instemming van een bewoner met de gezamenlijke indiening en het gegevensgebruik.", "domain": "bewijs", "end": null, "explanation": null, "href": "concept-Bewijs-Toestemmingsverklaring.html", "kind": "concept", "links": [{"href": "concept-Bewijs-Bewijsstuk.html", "label": "Bewijsstuk", "predicate": "iso-thes:broaderGeneric"}], "name": "Toestemmingsverklaring", "sources": [{"href": "", "label": "Regeling artikel 1 lid 16"}], "status": "completed", "uri": "https://example.org/buurtenergie/bewijs/id/concept/Toestemmingsverklaring"}, {"also": [], "class": "Object", "description": "Subsidiebedrag dat de gemeente na een uitbetalingsverzoek betaalt.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-Uitbetaling.html", "kind": "concept", "links": [{"href": "model-objecttype-Uitbetaling.html", "label": "Uitbetaling", "predicate": "MIM"}], "name": "Uitbetaling", "sources": [{"href": "", "label": "Proces stap 9"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/Uitbetaling"}, {"also": [], "class": "Record", "description": "Verzoek om de toegekende subsidie te betalen nadat bewijs van de uitvoering beschikbaar is.", "domain": "besluit", "end": null, "explanation": null, "href": "concept-Besluit-Uitbetalingsverzoek.html", "kind": "concept", "links": [{"href": "model-objecttype-Uitbetalingsverzoek.html", "label": "Uitbetalingsverzoek", "predicate": "MIM"}], "name": "Uitbetalingsverzoek", "sources": [{"href": "", "label": "Regeling artikel 1 lid 19"}], "status": "completed", "uri": "https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek"}, {"also": [], "class": "Actor", "description": "Aannemer die een of meer verduurzamingsmaatregelen uitvoert.", "domain": "actor", "end": null, "explanation": null, "href": "concept-Actor-Uitvoerder.html", "kind": "concept", "links": [], "name": "Uitvoerder", "sources": [{"href": "", "label": "Regeling artikel 1 lid 8"}], "status": "completed", "uri": "https://example.org/buurtenergie/actor/id/concept/Uitvoerder"}, {"also": [], "class": "Object", "description": "Maatregel die de gecontroleerde luchtwisseling verbetert.", "domain": "maatregel", "end": null, "explanation": null, "href": "concept-Maatregel-Ventilatiemaatregel.html", "kind": "concept", "links": [{"href": "concept-Maatregel-Verduurzamingsmaatregel.html", "label": "Verduurzamingsmaatregel", "predicate": "iso-thes:broaderGeneric"}], "name": "Ventilatiemaatregel", "sources": [{"href": "", "label": "Regeling artikel 1 lid 12"}], "status": "completed", "uri": "https://example.org/buurtenergie/maatregel/id/concept/Ventilatiemaatregel"}, {"also": [], "class": "Object", "description": "Fysieke ingreep die de energievraag of het gebruik van fossiele warmte vermindert.", "domain": "maatregel", "end": null, "explanation": null, "href": "concept-Maatregel-Verduurzamingsmaatregel.html", "kind": "concept", "links": [{"href": "concept-Maatregel-Isolatiemaatregel.html", "label": "Isolatiemaatregel", "predicate": "iso-thes:narrowerGeneric"}, {"href": "concept-Maatregel-Ventilatiemaatregel.html", "label": "Ventilatiemaatregel", "predicate": "iso-thes:narrowerGeneric"}, {"href": "concept-Maatregel-Warmtepompmaatregel.html", "label": "Warmtepompmaatregel", "predicate": "iso-thes:narrowerGeneric"}, {"href": "model-objecttype-Maatregel.html", "label": "Maatregel", "predicate": "MIM"}], "name": "Verduurzamingsmaatregel", "sources": [{"href": "", "label": "Regeling artikel 1 lid 9"}], "status": "completed", "uri": "https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel"}, {"also": [], "class": "Object", "description": "Maatregel die fossiele verwarming vervangt of aanvult met een warmtepomp.", "domain": "maatregel", "end": null, "explanation": null, "href": "concept-Maatregel-Warmtepompmaatregel.html", "kind": "concept", "links": [{"href": "concept-Maatregel-Verduurzamingsmaatregel.html", "label": "Verduurzamingsmaatregel", "predicate": "iso-thes:broaderGeneric"}, {"href": "", "label": "https://example.org/ext/rvo/ISDE-WP", "predicate": "skos:closeMatch"}], "name": "Warmtepompmaatregel", "sources": [{"href": "", "label": "Regeling artikel 1 lid 11"}], "status": "completed", "uri": "https://example.org/buurtenergie/maatregel/id/concept/Warmtepompmaatregel"}, {"also": [], "class": "Actor", "description": "Persoon of vereniging met ten minste \u00e9\u00e9n woning in het projectgebied.", "domain": "actor", "end": null, "explanation": null, "href": "concept-Actor-Woningeigenaar.html", "kind": "concept", "links": [], "name": "Woningeigenaar", "sources": [{"href": "", "label": "Regeling artikel 1 lid 4"}], "status": "completed", "uri": "https://example.org/buurtenergie/actor/id/concept/Woningeigenaar"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Aanvraagdossier.html", "kind": "model", "links": [{"href": "concept-Aanvraag-Aanvraag.html", "label": "Aanvraag", "predicate": "begrip"}, {"href": "model-attribuutsoort-Dossiernummer.html", "label": "dossiernummer", "predicate": "attribuut"}, {"href": "model-relatiesoort-LeidtTotBetaling.html", "label": "leidt tot betaling", "predicate": "used-by"}, {"href": "model-relatiesoort-Omvat.html", "label": "omvat", "predicate": "used-by"}, {"href": "model-relatiesoort-ResulteertIn.html", "label": "resulteert in", "predicate": "used-by"}], "name": "Aanvraagdossier", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Aanvraagdossier"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Beschikking.html", "kind": "model", "links": [{"href": "concept-Besluit-Subsidiebeschikking.html", "label": "Subsidiebeschikking", "predicate": "begrip"}, {"href": "model-relatiesoort-GrondslagVoor.html", "label": "grondslag voor", "predicate": "used-by"}, {"href": "model-relatiesoort-ResulteertIn.html", "label": "resulteert in", "predicate": "used-by"}], "name": "Beschikking", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Beschikking"}, {"also": [], "class": "datatype", "count": null, "description": null, "domain": "datatype", "href": "model-datatype-Characterstring.html", "kind": "model", "links": [{"href": "model-attribuutsoort-Dossiernummer.html", "label": "dossiernummer", "predicate": "used-by"}], "name": "CharacterString", "sources": [], "uri": "https://example.org/buurtenergie/id/datatype/Characterstring"}, {"also": [], "class": "attribuutsoort", "count": "1..1", "description": null, "domain": "attribuutsoort", "href": "model-attribuutsoort-Dossiernummer.html", "kind": "model", "links": [{"href": "concept-Aanvraag-Dossiernummer.html", "label": "Dossiernummer", "predicate": "begrip"}, {"href": "model-datatype-Characterstring.html", "label": "CharacterString", "predicate": "type"}, {"href": "model-objecttype-Aanvraagdossier.html", "label": "Aanvraagdossier", "predicate": "used-by"}], "name": "dossiernummer", "sources": [], "uri": "https://example.org/buurtenergie/id/attribuutsoort/Dossiernummer"}, {"also": [], "class": "relatiesoort", "count": "0..1", "description": null, "domain": "relatiesoort", "href": "model-relatiesoort-GrondslagVoor.html", "kind": "model", "links": [{"href": "model-objecttype-Beschikking.html", "label": "Beschikking", "predicate": "bron"}, {"href": "model-objecttype-Uitbetalingsverzoek.html", "label": "Uitbetalingsverzoek", "predicate": "doel"}], "name": "grondslag voor", "sources": [], "uri": "https://example.org/buurtenergie/id/relatiesoort/GrondslagVoor"}, {"also": [], "class": "relatiesoort", "count": "0..1", "description": null, "domain": "relatiesoort", "href": "model-relatiesoort-LeidtTotBetaling.html", "kind": "model", "links": [{"href": "model-objecttype-Aanvraagdossier.html", "label": "Aanvraagdossier", "predicate": "bron"}, {"href": "model-objecttype-Uitbetaling.html", "label": "Uitbetaling", "predicate": "doel"}], "name": "leidt tot betaling", "sources": [], "uri": "https://example.org/buurtenergie/id/relatiesoort/LeidtTotBetaling"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Maatregel.html", "kind": "model", "links": [{"href": "concept-Maatregel-Verduurzamingsmaatregel.html", "label": "Verduurzamingsmaatregel", "predicate": "begrip"}], "name": "Maatregel", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Maatregel"}, {"also": [], "class": "relatiesoort", "count": "0..1", "description": null, "domain": "relatiesoort", "href": "model-relatiesoort-Omvat.html", "kind": "model", "links": [{"href": "model-objecttype-Aanvraagdossier.html", "label": "Aanvraagdossier", "predicate": "bron"}, {"href": "model-objecttype-Projectgebied.html", "label": "Projectgebied", "predicate": "doel"}], "name": "omvat", "sources": [], "uri": "https://example.org/buurtenergie/id/relatiesoort/Omvat"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Projectgebied.html", "kind": "model", "links": [{"href": "concept-Aanvraag-Projectgebied.html", "label": "Projectgebied", "predicate": "begrip"}, {"href": "model-relatiesoort-Omvat.html", "label": "omvat", "predicate": "used-by"}], "name": "Projectgebied", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Projectgebied"}, {"also": [], "class": "relatiesoort", "count": "0..1", "description": null, "domain": "relatiesoort", "href": "model-relatiesoort-ResulteertIn.html", "kind": "model", "links": [{"href": "model-objecttype-Aanvraagdossier.html", "label": "Aanvraagdossier", "predicate": "bron"}, {"href": "model-objecttype-Beschikking.html", "label": "Beschikking", "predicate": "doel"}], "name": "resulteert in", "sources": [], "uri": "https://example.org/buurtenergie/id/relatiesoort/ResulteertIn"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Uitbetaling.html", "kind": "model", "links": [{"href": "concept-Besluit-Uitbetaling.html", "label": "Uitbetaling", "predicate": "begrip"}, {"href": "model-relatiesoort-LeidtTotBetaling.html", "label": "leidt tot betaling", "predicate": "used-by"}], "name": "Uitbetaling", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Uitbetaling"}, {"also": [], "class": "objecttype", "count": null, "description": null, "domain": "objecttype", "href": "model-objecttype-Uitbetalingsverzoek.html", "kind": "model", "links": [{"href": "concept-Besluit-Uitbetalingsverzoek.html", "label": "Uitbetalingsverzoek", "predicate": "begrip"}, {"href": "model-relatiesoort-GrondslagVoor.html", "label": "grondslag voor", "predicate": "used-by"}], "name": "Uitbetalingsverzoek", "sources": [], "uri": "https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek"}];
+const locale = "nl";
+const byHref = new Map(records.map(r => [r.href,r]));
+const links = new Map(records.map(r => [r.href,[]]));
+const caption = {
+  'iso-thes:broaderGeneric':txt('Is een soort','Is a type of'),
+  'iso-thes:narrowerGeneric':txt('Heeft als soort','Includes type'),
+  'iso-thes:broaderPartitive':txt('Onderdeel van','Part of'),
+  'iso-thes:narrowerPartitive':txt('Bestaat uit','Includes'),
+  'skoslex:actor':txt('Uitgevoerd door','Performed by'),
+  'skoslex:object':txt('Gaat over','Concerns'),
+  'skos:exactMatch':txt('Komt overeen met','Exact match'),
+  'skos:closeMatch':txt('Lijkt op','Close match'),
+  'skos:related':txt('Zie ook','Related to'),
+  'MIM':txt('Gemodelleerd als','Modelled as'),
+  'successor':txt('Opgevolgd door','Succeeded by'),
+  'used-by':txt('Gebruikt door','Used by'),
+  'begrip':txt('Begrip','Concept'), 'bron':txt('Van','From'), 'doel':txt('Naar','To'),
+  'type':txt('Type','Type'), 'attribuut':txt('Attribuut','Attribute'),
+  'supertype':'Supertype', 'subtype':'Subtype', 'waarde':txt('Waarde','Value')
+};
+const relation = key => caption[key] || key;
+const domain = r => r.domain.charAt(0).toUpperCase()+r.domain.slice(1);
+const title = r => r.kind==='model' ? 'MIM · '+domain(r) : domain(r);
+const retired = r => ['deprecated','withdrawn'].includes(r.status);
+function edge(from,to,text,reverse) {
+  links.get(from).push({from,to,text,reverse});
+}
+for(const r of records) {
+  r.needle = normalized([r.name,r.uri,...r.also,r.description,r.explanation,r.domain,r.class,...r.sources.map(s=>s.label)].filter(Boolean).join(' '));
+  for (const l of r.links) {
+    if(!byHref.has(l.href) || l.predicate === 'used-by') continue;
+    edge(r.href,l.href,relation(l.predicate),false);
+    edge(l.href,r.href,relation(l.predicate),true);
+  }
+}
+function findPath(from,to) {
+  const seen = new Map([[from,null]]);
+  const queue = [from];
+  for(let i=0;i<queue.length && !seen.has(to);i++) {
+    for(const step of links.get(queue[i])) {
+      if(seen.has(step.to)) continue;
+      seen.set(step.to,step);
+      queue.push(step.to);
+    }
+  }
+  if(!seen.has(to)) return null;
+  const path=[];
+  while(to!==from) {
+    const step = seen.get(to);
+    path.unshift(step);
+    to=step.from;
+  }
+  return path;
+}
+function recordLink(r) {
+  const a=el('a',r.name);
+  a.href='#'+r.href;
+  return a;
+}
+function pathTo() {
+  const target=$('destination').value, list=$('steps');
+  list.replaceChildren();
+  if(!target) return;
+  const path=findPath(chosen.href,target);
+  if(!path) {
+    list.append(el('p',txt('Geen verbinding binnen deze uitgave.','No connection in this edition.')));
+    return;
+  }
+  const route=el('ol');
+  for(let i=0;i<path.length;i++) {
+    const step=path[i], next=path[i+1];
+    const line=el('li');
+    const left=byHref.get(step.from), right=byHref.get(step.to);
+    const endpoints = step.reverse && next && !next.reverse && right.kind==='model'
+      && ((step.text===relation('bron')&&next.text===relation('doel')) ||
+          (step.text===relation('doel')&&next.text===relation('bron')));
+    if(endpoints) {
+      const last=byHref.get(next.to), forward=step.text===relation('bron');
+      const verb=recordLink(right);
+      verb.className='verb';
+      line.append(recordLink(forward?left:last),verb,recordLink(forward?last:left));
+      i++;
+    } else {
+      line.append(recordLink(step.reverse?right:left),el('span',step.text),recordLink(step.reverse?left:right));
+    }
+    route.append(line);
+  }
+  list.append(el('p',txt('Elke regel volgt de richting van de relatie.','Each row follows the direction of its relationship.'),'muted small'),route);
+}
+function visitLink(entry) {
+  if(byHref.has(entry.href)) return recordLink(byHref.get(entry.href));
+  if(!entry.href || !/^https?:\/\//i.test(entry.href)) return el('span',entry.label);
+  const a=el('a',entry.label);
+  a.href=entry.href;
+  a.rel='noreferrer';
+  return a;
+}
+let chosen, mode, visible=[], shown=0;
+function renderRecord(r) {
+  chosen=r;
+  $('record').hidden=!r;
+  $('no-selection').hidden=!!r;
+  if(!r) return;
+  $('name').textContent=r.name;
+  $('properties').replaceChildren(el('span',title(r)));
+  if(r.kind==='concept' && r.class) $('properties').append(el('span',r.class));
+  if(retired(r)) $('properties').append(el('span',txt('Vervallen','Retired')+(r.end?' · '+r.end:''),'retired'));
+  const term=r.links.find(l=>l.predicate==='begrip');
+  const definition=r.description || byHref.get(term?.href)?.description;
+  $('description').textContent=definition||'';
+  $('description').hidden=!definition;
+  $('explanation').textContent=r.explanation||'';
+  $('explanation').hidden=!r.explanation;
+  $('extra').replaceChildren();
+  if(r.also.length) $('extra').append(el('dt',txt('Ook bekend als','Also known as')),el('dd',r.also.join(', ')));
+  if(r.count) $('extra').append(el('dt',txt('Kardinaliteit','Cardinality')),el('dd',r.count));
+  $('uri').textContent=r.uri;
+  $('permanent').href='site/'+locale+'/'+r.href;
+  $('citations').replaceChildren();
+  const sources=r.sources.length?r.sources:(byHref.get(term?.href)?.sources||[]);
+  $('reference').hidden=!sources.length;
+  for (const source of sources) {
+    const li=el('li');
+    li.append($('book-icon').content.cloneNode(true),visitLink(source));
+    $('citations').append(li);
+  }
+  $('map').replaceChildren();
+  if(r.links.length) {
+    $('map').append(el('strong',r.name,'node'));
+    const ul=el('ul');
+    for(const l of r.links) {
+      const row=el('li');
+      row.append(el('span',l.predicate==='MIM'?'MIM':relation(l.predicate),'predicate'),visitLink(l));
+      ul.append(row);
+    }
+    $('map').append(ul);
+  } else {
+    $('map').append(el('span',txt('Geen directe relaties.','No direct relationships.'),'muted'));
+  }
+  $('route').hidden=true;
+  $('trace').setAttribute('aria-expanded','false');
+}
+function appendResults() {
+  const area=$('matches'), part=document.createDocumentFragment();
+  $('more')?.remove();
+  for(const r of visible.slice(shown,shown+80)) {
+    const li=el('li'), a=recordLink(r);
+    const v=el('span');
+    v.append(el('span',r.name,'label'),el('span',title(r)+(retired(r)?txt(' · vervallen',' · retired'):''),'descriptor'));
+    a.replaceChildren(v,$('right-icon').content.cloneNode(true));
+    if(r===chosen) a.setAttribute('aria-current','true');
+    li.append(a);
+    part.append(li);
+  }
+  shown+=80;
+  if(shown<visible.length) {
+    const li=el('li'), b=el('button',txt('Meer tonen','Show more'),'link');
+    li.id='more';b.onclick=appendResults;li.append(b);part.append(li);
+  }
+  area.append(part);
+}
+function filter(wanted) {
+  const words=normalized($('query').value).split(/\s+/);
+  const group=$('group').value;
+  const all=records.filter(r=>r.kind===mode);
+  visible=all.filter(r=>(!group||r.domain===group)&&words.every(w=>r.needle.includes(w)));
+  if(wanted && !visible.includes(wanted)) {
+    $('query').value=''; $('group').value=''; filter(wanted); return;
+  }
+  $('clear').disabled=!group && !$('query').value;
+  const selected=wanted||visible[0];
+  renderRecord(selected);
+  $('result-count').textContent=visible.length+txt(' van ',' of ')+all.length;
+  $('empty').hidden=visible.length!==0;
+  $('matches').replaceChildren();
+  $('matches').scrollTop=0;shown=0;
+  do {appendResults()} while(shown<=visible.indexOf(selected));
+  const active=$('matches').querySelector('[aria-current]');
+  if(active && !matchMedia('(max-width:700px)').matches) {
+    $('matches').scrollTop=active.offsetTop-$('matches').offsetTop-$('matches').clientHeight/3;
+  }
+}
+function navigate() {
+  const hash=location.hash.slice(1);
+  if(hash==='content') return;
+  const [origin,goal]=hash.split('~');
+  const wanted=byHref.get(origin);
+  const section=wanted?.kind||(['model','files'].includes(hash)?hash:'concept');
+  const files=section==='files';
+  $('files').hidden=!files; $('library').hidden=files;
+  $('heading').textContent=files?txt('Bestanden','Files'):(section==='concept'?txt('Begrippenregister','Concept register'):txt('Informatiemodel','Information model'));
+  for(const key of ['concept','model','files']) {
+    const a=$(key+'-tab');
+    if(key===section) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  if(!files) {
+    if(section!==mode) {
+      $('query').value='';
+      $('group').replaceChildren(new Option(section==='concept'?txt('Alle domeinen','All domains'):txt('Alle soorten','All types'),''));
+      const groups=new Map(records.filter(r=>r.kind===section).map(r=>[r.domain,domain(r)]));
+      for(const [key,value] of [...groups].sort()) $('group').append(new Option(value,key));
+    }
+    $('library').classList.toggle('has-selection',!!wanted);
+    $('return').href='#'+section;
+    mode=section;
+    filter(wanted);
+    if(wanted && byHref.has(goal) && goal!==origin) showRoute(goal);
+    if(wanted) $('record').focus({preventScroll:true});
+  }
+  window.scrollTo(0,0);
+}
+function showRoute(goal) {
+  $('route').hidden=false;
+  $('trace').setAttribute('aria-expanded','true');
+  const select=$('destination');
+  select.replaceChildren(new Option(txt('Kies een begrip of modelelement','Select a concept or model element'),''));
+  for(const r of records) if(r!==chosen) select.append(new Option(r.name+' · '+title(r),r.href));
+  select.value=goal||'';
+  pathTo();
+  if(!goal) select.focus();
+}
+function fragment() {
+  const target=$('route').hidden?'':$('destination').value;
+  return '#'+chosen.href+(target?'~'+target:'');
+}
+$('trace').onclick=()=>{
+  if($('route').hidden) return showRoute();
+  $('route').hidden=true;
+  $('trace').setAttribute('aria-expanded','false');
+  history.replaceState(null,'',fragment());
+};
+$('destination').onchange=()=>{pathTo();history.replaceState(null,'',fragment())};
+$('copy').onclick=()=>copyValue(new URL(fragment(),location.href).href);
+function newFilter() {
+  history.replaceState(null,'','#'+mode);
+  $('library').classList.remove('has-selection');
+  filter();
+}
+$('query').oninput=newFilter;
+$('group').onchange=newFilter;
+$('clear').onclick=()=>{$('query').value='';$('group').value='';newFilter();$('query').focus()};
+window.addEventListener('hashchange',navigate);
+navigate();</script>
+</body>
+</html>

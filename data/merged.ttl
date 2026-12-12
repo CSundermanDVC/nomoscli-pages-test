@@ -1,0 +1,306 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/actor/id/scheme/Actor> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/besluit/id/scheme/Besluit> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/id/scheme/Buurtenergie> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Aanvraag"@nl ;
+    skos:definition "Dossier waarmee een collectief subsidie voor een projectgebied aanvraagt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid1> ;
+    iso-thes:narrowerPartitive <https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Dossiernummer"@nl ;
+    skos:definition "Tekstuele identificatie van een aanvraagdossier."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/ModelschetsDossiernummer> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Projectgebied"@nl ;
+    skos:definition "Geografisch afgebakende groep woningen waarvoor één gezamenlijk plan geldt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid3> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Subsidieverzoek"@nl ;
+    skos:definition "Formeel verzoek om subsidie dat deel uitmaakt van de aanvraag."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid2> ;
+    iso-thes:broaderPartitive <https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/actor/id/concept/Bewonerscollectief> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Bewonerscollectief"@nl ;
+    skos:definition "Groep van ten minste vijf woningeigenaren die samen optrekken."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid5> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Energiecoach> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Energiecoach"@nl ;
+    skos:definition "Onafhankelijk adviseur die het collectief vóór de indiening ondersteunt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid6> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Gemeente> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Gemeente"@nl ;
+    skos:definition "Overheid die de subsidieaanvraag behandelt en over de subsidie beslist."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid7> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Uitvoerder> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Uitvoerder"@nl ;
+    skos:definition "Aannemer die een of meer verduurzamingsmaatregelen uitvoert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid8> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Woningeigenaar> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Woningeigenaar"@nl ;
+    skos:definition "Persoon of vereniging met ten minste één woning in het projectgebied."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid4> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/besluit/id/concept/Afwijzingsgrond> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Afwijzingsgrond"@nl ;
+    skos:definition "Reden om de subsidie te weigeren of te verlagen."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid18> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/besluit/id/concept/Bezwaar> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Bezwaar"@nl ;
+    skos:definition "Formeel verzoek om de subsidiebeschikking te heroverwegen."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid20> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Subsidiebeschikking"@nl ;
+    skos:definition "Besluit waarmee de gemeente het subsidieverzoek geheel of gedeeltelijk toewijst of afwijst."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid17> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/besluit/id/concept/SubsidieverzoekBeoordelen> a skos:Concept ;
+    a skoslex:Act ;
+    skos:prefLabel "Subsidieverzoek beoordelen"@nl ;
+    skos:definition "Handeling waarbij de gemeente het verzoek toetst aan de voorwaarden van artikel 2."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/ProcesStap4> ;
+    skoslex:actor <https://example.org/buurtenergie/actor/id/concept/Gemeente> ;
+    skoslex:object <https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/besluit/id/concept/Uitbetaling> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Uitbetaling"@nl ;
+    skos:definition "Subsidiebedrag dat de gemeente na een uitbetalingsverzoek betaalt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/ProcesStap9> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Uitbetalingsverzoek"@nl ;
+    skos:definition "Verzoek om de toegekende subsidie te betalen nadat bewijs van de uitvoering beschikbaar is."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid19> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Bewijsstuk"@nl ;
+    skos:definition "Document of dataset waarmee iemand aantoont dat aan een voorwaarde is voldaan, een maatregel is uitgevoerd, toestemming is gegeven of kosten zijn gemaakt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid14> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/DeMinimisverklaring> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Energieprestatiecertificaat> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Offerte> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Toestemmingsverklaring> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/DeMinimisverklaring> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "De-minimisverklaring"@nl ;
+    skos:definition "Bewijsstuk waarin de aanvrager relevante staatssteun opgeeft."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid24> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Energieprestatiecertificaat> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Energieprestatiecertificaat"@nl ;
+    skos:definition "Bewijsstuk dat de energieprestatie vóór of na de ingreep beschrijft."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid15> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    skos:exactMatch <https://example.org/ext/ep/Label> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Offerte> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Offerte"@nl ;
+    skos:definition "Voorstel van een uitvoerder met een prijs voor een of meer maatregelen."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid13> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Toestemmingsverklaring> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Toestemmingsverklaring"@nl ;
+    skos:definition "Bewijsstuk van de instemming van een bewoner met de gezamenlijke indiening en het gegevensgebruik."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid16> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/maatregel/id/concept/Isolatiemaatregel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Isolatiemaatregel"@nl ;
+    skos:definition "Maatregel die de thermische isolatie van de woningschil verbetert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid10> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/maatregel/id/concept/Ventilatiemaatregel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Ventilatiemaatregel"@nl ;
+    skos:definition "Maatregel die de gecontroleerde luchtwisseling verbetert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid12> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Verduurzamingsmaatregel"@nl ;
+    skos:definition "Fysieke ingreep die de energievraag of het gebruik van fossiele warmte vermindert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid9> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Isolatiemaatregel> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Ventilatiemaatregel> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/maatregel/id/concept/Warmtepompmaatregel> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> .
+
+<https://example.org/buurtenergie/maatregel/id/concept/Warmtepompmaatregel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Warmtepompmaatregel"@nl ;
+    skos:definition "Maatregel die fossiele verwarming vervangt of aanvult met een warmtepomp."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/maatregel/id/scheme/Maatregel> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid11> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    skos:closeMatch <https://example.org/ext/rvo/ISDE-WP> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Controlebezoek> a skos:Concept ;
+    a skoslex:Act ;
+    skos:prefLabel "Controlebezoek"@nl ;
+    skos:definition "Inspectie door of namens de gemeente om de uitvoering te controleren."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid21> ;
+    skoslex:actor <https://example.org/buurtenergie/actor/id/concept/Gemeente> ;
+    skoslex:object <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Monitoringsrapport"@nl ;
+    skos:definition "Periodiek verslag van resultaten, uitgaven en gemeten effecten."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid22> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Publicatieprofiel"@nl ;
+    skos:definition "Geanonimiseerde set kenmerken voor openbare rapportage."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid23> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport> ;
+    adms:status <http://purl.org/adms/status/Completed> .

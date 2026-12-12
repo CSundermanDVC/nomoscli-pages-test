@@ -1,0 +1,46 @@
+{
+  "domains/aanvraag.ttl": {
+    "entity_count": 4,
+    "sha256": "ad1498a1f3e5d3fa21d4e81a383689d0f697ce860d65e1a81c1c711eb6d83711"
+  },
+  "domains/actor.ttl": {
+    "entity_count": 5,
+    "sha256": "643b94cf05aac0c74619b7159bb5c2524aab39e1978378ce8270b038bd655084"
+  },
+  "domains/besluit.ttl": {
+    "entity_count": 6,
+    "sha256": "6655b3de745c4353749feaead1be907d175e61f3ef6bc36e4a7abeb172be9f14"
+  },
+  "domains/bewijs.ttl": {
+    "entity_count": 5,
+    "sha256": "ec2169e25695f53de48d8b0c71b4c66bb7f9207614067cd6c7eaaed6f83c1493"
+  },
+  "domains/maatregel.ttl": {
+    "entity_count": 4,
+    "sha256": "5421a16d040c697c32741e339bc64e6627ce8b247165af2e695329345baea6f9"
+  },
+  "domains/monitoring.ttl": {
+    "entity_count": 3,
+    "sha256": "cd06024485d000030fe0987d88f3d2da556b6f3ac8a662774b304de6ce32b3e0"
+  },
+  "merged.ttl": {
+    "entity_count": 27,
+    "sha256": "13fda368ed879bb84af29aec87e43c05e67d1a9a8c1db99b4e2e97057dfb29f5"
+  },
+  "model.ttl": {
+    "entity_count": 12,
+    "sha256": "e026be456548de5a634f0cd3febe7f706d30648b6295c0d0ff584823b7c86378"
+  },
+  "ontology.ttl": {
+    "entity_count": 14,
+    "sha256": "c5b2f8cea3e26d6f6667b5f0b9fa8e8a76a773b23893417aaf2c45f5286c2fc9"
+  },
+  "schema/model.schema.json": {
+    "entity_count": 6,
+    "sha256": "d91f9b526559276ae075d57eb850bb589b77ebac85d120109a7f8a77c7ef5877"
+  },
+  "schema/model.xsd": {
+    "entity_count": 6,
+    "sha256": "d340670f9c2303b9536c67cb3af9e261287470cd35a6b0a12d03462ab9f957d4"
+  }
+}

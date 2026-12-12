@@ -1,0 +1,44 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/id/scheme/Buurtenergie> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Controlebezoek> a skos:Concept ;
+    a skoslex:Act ;
+    skos:prefLabel "Controlebezoek"@nl ;
+    skos:definition "Inspectie door of namens de gemeente om de uitvoering te controleren."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid21> ;
+    skoslex:actor <https://example.org/buurtenergie/actor/id/concept/Gemeente> ;
+    skoslex:object <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Monitoringsrapport"@nl ;
+    skos:definition "Periodiek verslag van resultaten, uitgaven en gemeten effecten."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid22> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
+
+<https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Publicatieprofiel"@nl ;
+    skos:definition "Geanonimiseerde set kenmerken voor openbare rapportage."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid23> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport> ;
+    adms:status <http://purl.org/adms/status/Completed> .

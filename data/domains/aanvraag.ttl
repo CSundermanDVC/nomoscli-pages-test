@@ -1,0 +1,52 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/id/scheme/Buurtenergie> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Aanvraag"@nl ;
+    skos:definition "Dossier waarmee een collectief subsidie voor een projectgebied aanvraagt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid1> ;
+    iso-thes:narrowerPartitive <https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Dossiernummer"@nl ;
+    skos:definition "Tekstuele identificatie van een aanvraagdossier."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/ModelschetsDossiernummer> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Projectgebied"@nl ;
+    skos:definition "Geografisch afgebakende groep woningen waarvoor één gezamenlijk plan geldt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid3> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> .
+
+<https://example.org/buurtenergie/aanvraag/id/concept/Subsidieverzoek> a skos:Concept ;
+    a skoslex:Object ;
+    skos:prefLabel "Subsidieverzoek"@nl ;
+    skos:definition "Formeel verzoek om subsidie dat deel uitmaakt van de aanvraag."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/aanvraag/id/scheme/Aanvraag> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid2> ;
+    iso-thes:broaderPartitive <https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> ;
+    adms:status <http://purl.org/adms/status/Completed> .

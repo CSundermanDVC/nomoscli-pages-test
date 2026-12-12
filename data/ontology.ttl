@@ -1,0 +1,72 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/id/attribuutsoort/Dossiernummer> a owl:DatatypeProperty ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer> ;
+    rdfs:label "dossiernummer"@nl ;
+    rdfs:range <https://example.org/buurtenergie/id/datatype/Characterstring> .
+
+<https://example.org/buurtenergie/id/datatype/Characterstring> a rdfs:Datatype ;
+    owl:equivalentClass xsd:string ;
+    rdfs:label "CharacterString"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag> ;
+    rdfs:label "Aanvraagdossier"@nl ;
+    rdfs:subClassOf <https://example.org/buurtenergie/id/restriction/Aanvraagdossier-Dossiernummer> .
+
+<https://example.org/buurtenergie/id/objecttype/Beschikking> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking> ;
+    rdfs:label "Beschikking"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Maatregel> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel> ;
+    rdfs:label "Maatregel"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Projectgebied> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied> ;
+    rdfs:label "Projectgebied"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Uitbetaling> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/besluit/id/concept/Uitbetaling> ;
+    rdfs:label "Uitbetaling"@nl .
+
+<https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> a owl:Class ;
+    rdfs:isDefinedBy <https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek> ;
+    rdfs:label "Uitbetalingsverzoek"@nl .
+
+<https://example.org/buurtenergie/id/relatiesoort/GrondslagVoor> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Beschikking> ;
+    rdfs:label "grondslag voor"@nl ;
+    rdfs:range <https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> .
+
+<https://example.org/buurtenergie/id/relatiesoort/LeidtTotBetaling> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    rdfs:label "leidt tot betaling"@nl ;
+    rdfs:range <https://example.org/buurtenergie/id/objecttype/Uitbetaling> .
+
+<https://example.org/buurtenergie/id/relatiesoort/Omvat> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    rdfs:label "omvat"@nl ;
+    rdfs:range <https://example.org/buurtenergie/id/objecttype/Projectgebied> .
+
+<https://example.org/buurtenergie/id/relatiesoort/ResulteertIn> a owl:ObjectProperty ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    rdfs:label "resulteert in"@nl ;
+    rdfs:range <https://example.org/buurtenergie/id/objecttype/Beschikking> .
+
+<https://example.org/buurtenergie/id/restriction/Aanvraagdossier-Dossiernummer> a owl:Restriction ;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onProperty <https://example.org/buurtenergie/id/attribuutsoort/Dossiernummer> .
+
+<https://example.org/buurtenergie/ontology> a owl:Ontology .

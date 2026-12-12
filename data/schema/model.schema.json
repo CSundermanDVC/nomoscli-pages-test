@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Aanvraagdossier": {
+      "properties": {
+        "Dossiernummer": {
+          "type": "string",
+          "x-begrip": "https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer"
+        },
+        "LeidtTotBetaling": {
+          "$ref": "#/$defs/Uitbetaling"
+        },
+        "Omvat": {
+          "$ref": "#/$defs/Projectgebied"
+        },
+        "ResulteertIn": {
+          "$ref": "#/$defs/Beschikking"
+        }
+      },
+      "required": [
+        "Dossiernummer"
+      ],
+      "title": "Aanvraagdossier",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag"
+    },
+    "Beschikking": {
+      "properties": {
+        "GrondslagVoor": {
+          "$ref": "#/$defs/Uitbetalingsverzoek"
+        }
+      },
+      "title": "Beschikking",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking"
+    },
+    "Maatregel": {
+      "title": "Maatregel",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel"
+    },
+    "Projectgebied": {
+      "title": "Projectgebied",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied"
+    },
+    "Uitbetaling": {
+      "title": "Uitbetaling",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/besluit/id/concept/Uitbetaling"
+    },
+    "Uitbetalingsverzoek": {
+      "title": "Uitbetalingsverzoek",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "x-begrip": "https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek"
+    }
+  },
+  "$id": "https://example.org/buurtenergie/schema/model.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

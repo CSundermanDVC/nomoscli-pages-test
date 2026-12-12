@@ -1,0 +1,66 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/id/scheme/Buurtenergie> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Bewijsstuk"@nl ;
+    skos:definition "Document of dataset waarmee iemand aantoont dat aan een voorwaarde is voldaan, een maatregel is uitgevoerd, toestemming is gegeven of kosten zijn gemaakt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid14> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/DeMinimisverklaring> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Energieprestatiecertificaat> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Offerte> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/bewijs/id/concept/Toestemmingsverklaring> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/DeMinimisverklaring> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "De-minimisverklaring"@nl ;
+    skos:definition "Bewijsstuk waarin de aanvrager relevante staatssteun opgeeft."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid24> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Energieprestatiecertificaat> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Energieprestatiecertificaat"@nl ;
+    skos:definition "Bewijsstuk dat de energieprestatie vóór of na de ingreep beschrijft."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid15> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    skos:exactMatch <https://example.org/ext/ep/Label> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Offerte> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Offerte"@nl ;
+    skos:definition "Voorstel van een uitvoerder met een prijs voor een of meer maatregelen."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid13> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+<https://example.org/buurtenergie/bewijs/id/concept/Toestemmingsverklaring> a skos:Concept ;
+    a skoslex:Record ;
+    skos:prefLabel "Toestemmingsverklaring"@nl ;
+    skos:definition "Bewijsstuk van de instemming van een bewoner met de gezamenlijke indiening en het gegevensgebruik."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid16> ;
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
+    adms:status <http://purl.org/adms/status/Completed> .

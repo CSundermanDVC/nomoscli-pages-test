@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="https://example.org/buurtenergie" targetNamespace="https://example.org/buurtenergie" elementFormDefault="qualified">
+  <xs:complexType name="Aanvraagdossier">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/aanvraag/id/concept/Aanvraag</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Dossiernummer" type="xs:string" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:appinfo>https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer</xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LeidtTotBetaling" type="tns:Uitbetaling" minOccurs="0" maxOccurs="1" />
+      <xs:element name="Omvat" type="tns:Projectgebied" minOccurs="0" maxOccurs="1" />
+      <xs:element name="ResulteertIn" type="tns:Beschikking" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Beschikking">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="GrondslagVoor" type="tns:Uitbetalingsverzoek" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Maatregel">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/maatregel/id/concept/Verduurzamingsmaatregel</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="Projectgebied">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/aanvraag/id/concept/Projectgebied</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="Uitbetaling">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/besluit/id/concept/Uitbetaling</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="Uitbetalingsverzoek">
+    <xs:annotation>
+      <xs:appinfo>https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek</xs:appinfo>
+    </xs:annotation>
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="Aanvraagdossier" type="tns:Aanvraagdossier" />
+  <xs:element name="Beschikking" type="tns:Beschikking" />
+  <xs:element name="Maatregel" type="tns:Maatregel" />
+  <xs:element name="Projectgebied" type="tns:Projectgebied" />
+  <xs:element name="Uitbetaling" type="tns:Uitbetaling" />
+  <xs:element name="Uitbetalingsverzoek" type="tns:Uitbetalingsverzoek" />
+</xs:schema>

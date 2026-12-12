@@ -1,0 +1,61 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
+@prefix skoslex: <http://bp4mc2.org/def/skos-lex#> .
+@prefix mim: <http://bp4mc2.org/def/mim#> .
+
+<https://example.org/buurtenergie/actor/id/scheme/Actor> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/id/scheme/Buurtenergie> a skos:ConceptScheme .
+
+<https://example.org/buurtenergie/actor/id/concept/Bewonerscollectief> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Bewonerscollectief"@nl ;
+    skos:definition "Groep van ten minste vijf woningeigenaren die samen optrekken."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid5> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Energiecoach> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Energiecoach"@nl ;
+    skos:definition "Onafhankelijk adviseur die het collectief vóór de indiening ondersteunt."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid6> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Gemeente> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Gemeente"@nl ;
+    skos:definition "Overheid die de subsidieaanvraag behandelt en over de subsidie beslist."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid7> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Uitvoerder> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Uitvoerder"@nl ;
+    skos:definition "Aannemer die een of meer verduurzamingsmaatregelen uitvoert."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid8> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
+
+<https://example.org/buurtenergie/actor/id/concept/Woningeigenaar> a skos:Concept ;
+    a skoslex:Actor ;
+    skos:prefLabel "Woningeigenaar"@nl ;
+    skos:definition "Persoon of vereniging met ten minste één woning in het projectgebied."@nl ;
+    skos:inScheme <https://example.org/buurtenergie/actor/id/scheme/Actor> ;
+    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid4> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    skos:topConceptOf <https://example.org/buurtenergie/actor/id/scheme/Actor> .
