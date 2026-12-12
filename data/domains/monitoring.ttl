@@ -29,6 +29,7 @@
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
     skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
     dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid22> ;
+    iso-thes:narrowerGeneric <https://example.org/buurtenergie/monitoring/id/concept/Publicatieprofiel> ;
     adms:status <http://purl.org/adms/status/Completed> ;
     skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
 
@@ -39,5 +40,5 @@
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
     skos:inScheme <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> ;
     dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid23> ;
-    adms:status <http://purl.org/adms/status/Completed> ;
-    skos:topConceptOf <https://example.org/buurtenergie/monitoring/id/scheme/Monitoring> .
+    iso-thes:broaderGeneric <https://example.org/buurtenergie/monitoring/id/concept/Monitoringsrapport> ;
+    adms:status <http://purl.org/adms/status/Completed> .

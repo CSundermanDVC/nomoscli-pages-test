@@ -8,39 +8,39 @@
     "sha256": "643b94cf05aac0c74619b7159bb5c2524aab39e1978378ce8270b038bd655084"
   },
   "domains/besluit.ttl": {
-    "entity_count": 7,
-    "sha256": "9892e26deae671f5b7a2b3d3ef1e70b7252f0f530faeed0e0079273f8db02b02"
+    "entity_count": 6,
+    "sha256": "6655b3de745c4353749feaead1be907d175e61f3ef6bc36e4a7abeb172be9f14"
   },
   "domains/bewijs.ttl": {
     "entity_count": 5,
-    "sha256": "3a2c6f04b9367fc27c00968d9bb31268671b2996fc26bc40f877bbb51116fce2"
+    "sha256": "ec2169e25695f53de48d8b0c71b4c66bb7f9207614067cd6c7eaaed6f83c1493"
   },
   "domains/maatregel.ttl": {
-    "entity_count": 5,
-    "sha256": "d0dd0b3621d42350f94fbdfe2f776454a2163af2f2327247212a046270fbb2a1"
+    "entity_count": 4,
+    "sha256": "5421a16d040c697c32741e339bc64e6627ce8b247165af2e695329345baea6f9"
   },
   "domains/monitoring.ttl": {
     "entity_count": 3,
-    "sha256": "ccba91cdd097ae598af4dd0ae7b10cb886f28fc7eef7411fc76854eaf9263cfd"
+    "sha256": "cd06024485d000030fe0987d88f3d2da556b6f3ac8a662774b304de6ce32b3e0"
   },
   "merged.ttl": {
-    "entity_count": 29,
-    "sha256": "6750bcda143336ab4a93f54779838059eb71497c98c2be0e362bd47eec7cedca"
+    "entity_count": 27,
+    "sha256": "13fda368ed879bb84af29aec87e43c05e67d1a9a8c1db99b4e2e97057dfb29f5"
   },
   "model.ttl": {
     "entity_count": 12,
-    "sha256": "d1fccc86e97169115f2dc7052067cd0ca932536b4cc6b3b820cb5ef4cbf75945"
+    "sha256": "e026be456548de5a634f0cd3febe7f706d30648b6295c0d0ff584823b7c86378"
   },
   "ontology.ttl": {
     "entity_count": 14,
-    "sha256": "4e16f8fff4ae9f542e662352253746c92177ff2ba7e2ae86c4487798a7c3cc33"
+    "sha256": "c5b2f8cea3e26d6f6667b5f0b9fa8e8a76a773b23893417aaf2c45f5286c2fc9"
   },
   "schema/model.schema.json": {
     "entity_count": 6,
-    "sha256": "3ec896ef828381b18270800f4c7910cebeaa19d9ae8b31d1238168f8cc4c5b3c"
+    "sha256": "d91f9b526559276ae075d57eb850bb589b77ebac85d120109a7f8a77c7ef5877"
   },
   "schema/model.xsd": {
     "entity_count": 6,
-    "sha256": "f1a63dd95fbf451e92395b0c168f592c474d07828ea8323e985926977313f8e3"
+    "sha256": "d340670f9c2303b9536c67cb3af9e261287470cd35a6b0a12d03462ab9f957d4"
   }
 }

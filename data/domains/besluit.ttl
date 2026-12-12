@@ -30,16 +30,6 @@
     adms:status <http://purl.org/adms/status/Completed> ;
     skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
 
-<https://example.org/buurtenergie/besluit/id/concept/Netcongestietoets> a skos:Concept ;
-    a skoslex:Norm ;
-    skos:prefLabel "Netcongestietoets"@nl ;
-    skos:definition "Vereiste toets vóór goedkeuring van een warmtepomp in een gebied met netcongestie."@nl ;
-    skos:inScheme <https://example.org/buurtenergie/besluit/id/scheme/Besluit> ;
-    skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
-    dcterms:source <https://example.org/buurtenergie/id/source/Expertbesluit2> ;
-    adms:status <http://purl.org/adms/status/Completed> ;
-    skos:topConceptOf <https://example.org/buurtenergie/besluit/id/scheme/Besluit> .
-
 <https://example.org/buurtenergie/besluit/id/concept/Subsidiebeschikking> a skos:Concept ;
     a skoslex:Record ;
     skos:prefLabel "Subsidiebeschikking"@nl ;
