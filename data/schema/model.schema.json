@@ -6,9 +6,6 @@
           "type": "string",
           "x-begrip": "https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer"
         },
-        "LeidtTotBetaling": {
-          "$ref": "#/$defs/Uitbetaling"
-        },
         "Omvat": {
           "$ref": "#/$defs/Projectgebied"
         },
@@ -54,6 +51,11 @@
       "x-begrip": "https://example.org/buurtenergie/besluit/id/concept/Uitbetaling"
     },
     "Uitbetalingsverzoek": {
+      "properties": {
+        "LeidtTotBetaling": {
+          "$ref": "#/$defs/Uitbetaling"
+        }
+      },
       "title": "Uitbetalingsverzoek",
       "type": "object",
       "unevaluatedProperties": false,

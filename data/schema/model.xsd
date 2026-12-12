@@ -10,7 +10,6 @@
           <xs:appinfo>https://example.org/buurtenergie/aanvraag/id/concept/Dossiernummer</xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element name="LeidtTotBetaling" type="tns:Uitbetaling" minOccurs="0" maxOccurs="1" />
       <xs:element name="Omvat" type="tns:Projectgebied" minOccurs="0" maxOccurs="1" />
       <xs:element name="ResulteertIn" type="tns:Beschikking" minOccurs="0" maxOccurs="1" />
     </xs:sequence>
@@ -45,7 +44,9 @@
     <xs:annotation>
       <xs:appinfo>https://example.org/buurtenergie/besluit/id/concept/Uitbetalingsverzoek</xs:appinfo>
     </xs:annotation>
-    <xs:sequence />
+    <xs:sequence>
+      <xs:element name="LeidtTotBetaling" type="tns:Uitbetaling" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
   </xs:complexType>
   <xs:element name="Aanvraagdossier" type="tns:Aanvraagdossier" />
   <xs:element name="Beschikking" type="tns:Beschikking" />

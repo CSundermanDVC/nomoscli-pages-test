@@ -50,7 +50,7 @@
     rdfs:range <https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> .
 
 <https://example.org/buurtenergie/id/relatiesoort/LeidtTotBetaling> a owl:ObjectProperty ;
-    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Aanvraagdossier> ;
+    rdfs:domain <https://example.org/buurtenergie/id/objecttype/Uitbetalingsverzoek> ;
     rdfs:label "leidt tot betaling"@nl ;
     rdfs:range <https://example.org/buurtenergie/id/objecttype/Uitbetaling> .
 

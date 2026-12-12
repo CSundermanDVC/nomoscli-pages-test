@@ -13,6 +13,7 @@
 <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> a skos:Concept ;
     a skoslex:Record ;
     skos:prefLabel "Bewijsstuk"@nl ;
+    skos:altLabel "Document"@nl ;
     skos:definition "Document of dataset waarmee iemand aantoont dat aan een voorwaarde is voldaan, een maatregel is uitgevoerd, toestemming is gegeven of kosten zijn gemaakt."@nl ;
     skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
@@ -31,6 +32,7 @@
     skos:inScheme <https://example.org/buurtenergie/bewijs/id/scheme/Bewijs> ;
     skos:inScheme <https://example.org/buurtenergie/id/scheme/Buurtenergie> ;
     dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel1Lid24> ;
+    dcterms:source <https://example.org/buurtenergie/id/source/RegelingArtikel2> ;
     iso-thes:broaderGeneric <https://example.org/buurtenergie/bewijs/id/concept/Bewijsstuk> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
